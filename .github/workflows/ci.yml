@@ -29,3 +29,10 @@ jobs:
 
       - name: Verify project
         run: mvn -B clean verify
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-session-hw
+          path: target/*.jar
+          if-no-files-found: error
