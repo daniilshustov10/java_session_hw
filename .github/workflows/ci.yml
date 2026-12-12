@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    name: Verify Maven Project
+    name: Build and verify maven project
     runs-on: ubuntu-latest
 
     steps:
