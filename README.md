@@ -111,3 +111,36 @@ target/site/jacoco/index.html
 ## CI
 
 В репозитории настроен GitHub Actions workflow, который запускает Maven-проверки при событиях GitHub, указанных в `.github/workflows/`. Статус сборок можно посмотреть во вкладке [Actions](https://github.com/daniilshustov10/java_session_hw/actions).
+
+## Запуск приложения через Docker
+
+Для запуска приложения необходимо установить и запустить Docker.
+
+### 1. Скачивание Docker-образа
+
+Docker-образ публикуется в GitHub Container Registry (GHCR).
+
+```bash
+docker pull ghcr.io/daniilshustov10/java_session_hw:1.0.2
+```
+
+### 2. Настройка переменных окружения
+
+Создайте файл `.env` на основе `.env.example`:
+
+При необходимости измените параметры конфигурации:
+
+```dotenv
+LINK_NAVIGATION_LIMIT=5
+LINK_LIFETIME_MINUTES=15
+CLEANUP_UNAVAILABLE_LINKS_INTERVAL_HOURS=1
+```
+
+### 3. Запуск контейнера
+
+Выполните команду из директории, в которой находится файл `.env`:
+
+```bash
+docker run --rm -it --env-file .env \
+    ghcr.io/daniilshustov10/java_session_hw:1.0.2
+```
